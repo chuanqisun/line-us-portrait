@@ -7,7 +7,9 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "search": "echo \"Error: no test specified\" && exit 1"
+    "search": "node scripts/search.js",
+    "generate": "node scripts/generate.js data/samples/line-art.jpeg data/output/output.svg data/output/output.gcode",
+    "draw": "node scripts/draw.js"
   },
   "dependencies": {
     "potrace": "^2.1.8",

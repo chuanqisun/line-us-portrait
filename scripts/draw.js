@@ -1,7 +1,35 @@
 import { readFile } from "node:fs/promises";
 import net from "node:net";
+import { exit } from "node:process";
+import { scanPortRange } from "./net/port-scan.js";
+import { wirelessNetworks } from "./net/wireless-interface.js";
 
-const host = "192.168.41.178";
+const hosts = [];
+
+const PORT = 1337;
+
+const networks = await wirelessNetworks();
+
+if (!networks.length) {
+  throw new Error("No active Linux wireless IPv4 interface found");
+}
+
+for (const network of networks) {
+  console.log(`Scanning Wi-Fi interface ${network.name} (${network.address})`);
+
+  const found = await scanPortRange(network, PORT);
+
+  for (const host of found) {
+    console.log(`Line-us candidate: ${host}:${PORT}`);
+    hosts.push(host);
+  }
+}
+
+const host = hosts.at(0);
+if (!host) {
+  console.error("No device found");
+  exit(1);
+}
 
 const client = new net.Socket();
 
