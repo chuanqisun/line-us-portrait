@@ -1,32 +1,15 @@
+import { readFile } from "node:fs/promises";
 import net from "node:net";
 
 const host = "192.168.41.178";
 
 const client = new net.Socket();
 
-const commands = [
-  "G01 X900 Y300 Z0",
-  "G01 X900 Y-300 Z0",
-  "G01 X900 Y-300 Z1000",
+const gcodeRaw = await readFile("data/output/output.gcode", { encoding: "utf-8" });
 
-  "G01 X1200 Y300 Z0",
-  "G01 X1200 Y-300 Z0",
-  "G01 X1200 Y-300 Z1000",
+const commands = gcodeRaw.trim().split("\n");
 
-  "G01 X900 Y0 Z0",
-  "G01 X1200 Y0 Z0",
-  "G01 X1200 Y0 Z1000",
-
-  "G01 X1500 Y150 Z0",
-  "G01 X1500 Y-300 Z0",
-  "G01 X1500 Y-300 Z1000",
-
-  "G01 X1500 Y250 Z0",
-  "G01 X1500 Y300 Z0",
-  "G01 X1500 Y300 Z1000",
-];
-
-const cmdIndex = 0;
+let cmdIndex = 0;
 
 client.connect(1337, host, function () {
   console.log("Connected");

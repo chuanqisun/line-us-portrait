@@ -13,5 +13,8 @@
     "potrace": "^2.1.8",
     "sharp": "^0.35.3",
     "svg-path-properties": "^2.0.2"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.5"
   }
 }
