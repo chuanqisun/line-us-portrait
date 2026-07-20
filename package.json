@@ -8,7 +8,7 @@
   "main": "index.js",
   "scripts": {
     "search": "node scripts/search.js",
-    "generate": "node scripts/generate.js data/samples/line-art.jpeg data/output/output.svg data/output/output.gcode",
+    "generate": "node scripts/generate.js data/input/input.jpeg data/output/output.svg data/output/output.gcode",
     "draw": "node scripts/draw.js"
   },
   "dependencies": {
